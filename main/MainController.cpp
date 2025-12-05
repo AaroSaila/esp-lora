@@ -36,13 +36,11 @@ void MainController::task_starter(void* param) {
 // private
 void MainController::task() {
     QueueHandle_t lora_queue { this->lora->get_outbound_queue() };
+    Lora::Controller::output_t lora_output {};
 
     this->lora->send_at();
-    char* lora_res{};
-    xQueueReceive(lora_queue, static_cast<void*>(&lora_res), portMAX_DELAY);
-    ESP_LOGI(TAG, "Received msg from lora controller: '%s'\n", lora_res);
-    std::free(lora_res);
-    lora_res = nullptr;
+    xQueueReceive(lora_queue, &lora_output, portMAX_DELAY);
+    ESP_LOGI(TAG, "send_at result: %d\n", lora_output.ok);
 
     vTaskDelete(nullptr);
 }

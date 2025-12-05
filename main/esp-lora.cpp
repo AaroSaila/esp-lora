@@ -85,16 +85,18 @@ extern "C" void app_main() {
         .priority = tskIDLE_PRIORITY + 1,
         .handle = nullptr
     };
+    const int lora_read_timeout { 500 };
     static Lora::Controller lora {
         UART_NUM_1,
         UART_TX,
         UART_RX,
         lora_inbound_queue_size,
         lora_outbound_queue_size,
-        lora_task_params
+        lora_task_params,
+        lora_read_timeout
     };
 
-    const configSTACK_DEPTH_TYPE main_controller_stack_size { 2048 };
+    const configSTACK_DEPTH_TYPE main_controller_stack_size { 4096 };
     const UBaseType_t main_controller_task_priority { tskIDLE_PRIORITY + 1 };
     static MainController controller {
         main_controller_stack_size,
